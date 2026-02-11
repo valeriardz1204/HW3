@@ -1,0 +1,109 @@
+/**
+ *
+ * Name: Valeria Rodriguez
+ * Class: HW3
+ * Course Name: ITEC 3150
+ * Date: February 10, 2026
+ * Version: 1.0
+ */
+
+import java.util.Arrays;
+
+public class Hw3 {
+
+    // ==================================================
+    // Problem 2(a)
+    // you will find public static long[ ] closestPair (long[ ] 𝐴𝐴) in the HW3 description
+    // ==================================================
+    public static long[] closestPair(long[] inputArray) {
+
+        if (inputArray == null || inputArray.length < 2)
+            return null;
+
+        // Copy and sort
+        long[] sortedArray = inputArray.clone();
+        Arrays.sort(sortedArray);
+        long minDiff = Long.MAX_VALUE;
+        long first = 0;
+        long second = 0;
+        // TODO:
+        // Students must scan sortedArray and find the closest pair
+        for (int i = 0; i < sortedArray.length - 1; i++) {
+            long diff = sortedArray[i + 1] - sortedArray[i];
+            if (diff < minDiff) {
+                minDiff = diff;
+                first = sortedArray[i];
+                second = sortedArray[i + 1];
+        // Temporary placeholder
+                return new long[]{first, second};
+    }
+
+    // ==================================================
+    // Problem 2(b)
+    // ==================================================
+    public static int[] closestPairIndices(long[] inputArray) {
+
+        if (inputArray == null || inputArray.length < 2)
+            return null;
+
+        int length = inputArray.length;
+
+        ValueIndexPair[] pairArray = new ValueIndexPair[length];
+
+        // Store values and original indices
+        for (int i = 0; i < length; i++) {
+            pairArray[i] = new ValueIndexPair(inputArray[i], i);
+        }
+
+        // Sort by value
+        Arrays.sort(pairArray);
+
+        // TODO:
+        // You must scan pairArray to find closest pair
+        // Return original indices
+                long minDiff = Long.MAX_VALUE;
+                int index1 = 0;
+                int index2 = 0;
+                for (int i = 0; i < length - 1; i++) {
+                    long diff = pairArray[i + 1].value - pairArray[i].value;
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        index1 = pairArray[i].index;
+                        index2 = pairArray[i + 1].index;
+        // Temporary placeholder
+                        return new int[]{index1, index2};
+    }
+
+    // ==================================================
+    // Helper class created - Read the Note
+    // ==================================================
+    public static class ValueIndexPair implements Comparable<ValueIndexPair> {
+
+        long value;
+        int index;
+
+        public ValueIndexPair(long value, int index) {
+            this.value = value;
+            this.index = index;
+        }
+
+        @Override
+        public int compareTo(ValueIndexPair other) {
+            return Long.compare(this.value, other.value);
+        }
+    }
+
+    // ==================================================
+    // Test Driver (not graded)
+    // ==================================================
+    public static void main(String[] args) {
+
+        long[] arr = {8, 15, 19, 3, 12, 22};
+
+        long[] pair = closestPair(arr);
+        System.out.println("Closest values: " + pair[0] + ", " + pair[1]);
+
+        int[] indices = closestPairIndices(arr);
+        System.out.println("Indices: " + indices[0] + ", " + indices[1]);
+    }
+}
