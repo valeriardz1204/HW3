@@ -9,7 +9,7 @@
 
 import java.util.Arrays;
 
-public class Hw3 {
+public class HW3 {
 
     // ==================================================
     // Problem 2(a)
@@ -34,8 +34,10 @@ public class Hw3 {
                 minDiff = diff;
                 first = sortedArray[i];
                 second = sortedArray[i + 1];
+            }
+        }
         // Temporary placeholder
-                return new long[]{first, second};
+        return new long[]{first, second};
     }
 
     // ==================================================
@@ -61,17 +63,19 @@ public class Hw3 {
         // TODO:
         // You must scan pairArray to find closest pair
         // Return original indices
-                long minDiff = Long.MAX_VALUE;
-                int index1 = 0;
-                int index2 = 0;
-                for (int i = 0; i < length - 1; i++) {
-                    long diff = pairArray[i + 1].value - pairArray[i].value;
-                    if (diff < minDiff) {
-                        minDiff = diff;
-                        index1 = pairArray[i].index;
-                        index2 = pairArray[i + 1].index;
+        long minDiff = Long.MAX_VALUE;
+        int index1 = 0;
+        int index2 = 0;
+        for (int i = 0; i < length - 1; i++) {
+            long diff = pairArray[i + 1].value - pairArray[i].value;
+            if (diff < minDiff) {
+                minDiff = diff;
+                index1 = pairArray[i].index;
+                index2 = pairArray[i + 1].index;
+            }
+        }
         // Temporary placeholder
-                        return new int[]{index1, index2};
+        return new int[]{index1, index2};
     }
 
     // ==================================================
@@ -106,4 +110,72 @@ public class Hw3 {
         int[] indices = closestPairIndices(arr);
         System.out.println("Indices: " + indices[0] + ", " + indices[1]);
     }
+// ========================================================================
+// Problem #3
+        public static int[] topTwoScores ( int[] scores){
+
+            int highest = scores[0];
+            int highestCount = 0;
+
+            int secondHighest = -1;
+            int secondHighestCount = 0;
+
+            for (int i = 0; i < scores.length; i++) {
+                if (scores[i] > highest) {
+
+                    secondHighest = highest;
+                    secondHighestCount = highestCount;
+
+                    highest = scores[i];
+                    highestCount = 1;
+                } else if (scores[i] == highest) {
+                    highestCount++;
+
+                } else if (scores[i] > secondHighest) {
+                    secondHighest = scores[i];
+                    secondHighestCount = 1;
+
+                } else if (scores[i] == secondHighest) {
+                    secondHighestCount++;
+                }
+            }
+            if (secondHighest == 0) {
+                return new int[]{highest, highestCount, -1, -1};
+            }
+            return new int[]{highest, highestCount, secondHighest, secondHighestCount};
+        }
+        // ======================================================================
+        // Problem 4(a)
+    public static boolean anagramSort(String str1, String str2) {
+        if (str1.length() != str2.length()) {
+            return false;
+        }
+        char[] arr1 = str1.toCharArray();
+        char[] arr2 = str2.toCharArray();
+
+        Arrays.sort(arr1);
+        Arrays.sort(arr2);
+
+        return Arrays.equals(arr1, arr2);
+    }
+    // ============================================================================
+    // Problem 4(b)
+    public static boolean anagramCount(String str1, String str2) {
+        if(str1.length() != str2.length()){
+            return false;
+        }
+        int [] letters = new int[26];
+        for(int i = 0; i < str1.length(); i++) {
+            letters[str1.charAt(i) - 'a']++;
+            letters[str2.charAt(i) - 'a']++;
+        }
+        for(int i = 0; i < 26; i++) {
+            if(letters[i] != 0) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
+
+
